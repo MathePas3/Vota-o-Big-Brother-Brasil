@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Paredão BBB24</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #1b1f5c, #050716);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 360px;
+  background: #0c0f2e;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 0 25px rgba(255,215,0,0.2);
+}
+
+h2 {
+  text-align: center;
+  color: gold;
+  margin-bottom: 15px;
+}
+
+.participante {
+  background: #15195a;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.participante img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.nome {
+  font-weight: bold;
+  margin-top: 6px;
+  text-align: center;
+}
+
+button {
+  margin-top: 6px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 20px;
+  background: gold;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e6c200;
+}
+
+.barra {
+  background: #2a2f80;
+  border-radius: 10px;
+  height: 14px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, gold, #ff9900);
+  width: 0%;
+}
+
+.pct {
+  font-size: 12px;
+  margin-top: 3px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>QUEM DEVE SAIR?</h2>
+
+  <div class="participante">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Davi_BBB24.jpg">
+    <div class="nome">Davi</div>
+    <button onclick="votar(0)">VOTAR</button>
+    <div class="barra"><span id="b0"></span></div>
+    <div class="pct" id="p0">0%</div>
+  </div>
+
+  <div class="participante">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Isabelle_BBB24.jpg">
+    <div class="nome">Isabelle</div>
+    <button onclick="votar(1)">VOTAR</button>
+    <div class="barra"><span id="b1"></span></div>
+    <div class="pct" id="p1">0%</div>
+  </div>
+
+  <div class="participante">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Matteus_BBB24.jpg">
+    <div class="nome">Matteus</div>
+    <button onclick="votar(2)">VOTAR</button>
+    <div class="barra"><span id="b2"></span></div>
+    <div class="pct" id="p2">0%</div>
+  </div>
+</div>
+
+<script>
+let votos = [0,0,0];
+
+function votar(i){
+  votos[i]++;
+  atualizar();
+}
+
+function atualizar(){
+  let total = votos.reduce((a,b)=>a+b,0);
+  votos.forEach((v,i)=>{
+    let pct = total ? (v/total*100).toFixed(1) : 0;
+    document.getElementById("b"+i).style.width = pct + "%";
+    document.getElementById("p"+i).innerText = pct + "% dos votos";
+  });
+}
+</script>
+
+</body>
+</html>
